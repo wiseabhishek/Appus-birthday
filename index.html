@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday My Love 🎀</title>
+
+<style>
+    body {
+        background: #ffffff;
+        overflow: hidden;
+        margin: 0;
+        font-family: "Poppins", sans-serif;
+    }
+
+    h1 {
+        text-align: center;
+        margin-top: 15px;
+        color: #ff4d88;
+        font-size: 30px;
+        letter-spacing: 1px;
+        font-weight: 700;
+        text-shadow: 0 0 10px rgba(255, 120, 180, 0.3);
+        padding: 10px;
+        
+    }
+
+    h3{
+        text-align: center;
+        margin-top: 15px;
+        color: #ff4d88;
+        font-size: 20px;
+        letter-spacing: 1px;
+        font-weight: 700;
+        text-shadow: 0 0 10px rgba(255, 120, 180, 0.3);
+        padding: 10px;
+    }
+
+    /* Balloon Shape */
+    .balloon {
+        width: 75px;
+        height: 95px;
+        border-radius: 50% 50% 48% 48%;
+        position: absolute;
+        cursor: pointer;
+        animation: floatUp 11s linear infinite;
+        transition: transform 0.2s;
+    }
+
+    .balloon:hover {
+        transform: scale(1.06);
+    }
+
+    /* Balloon Tail (knot) */
+    .balloon::after {
+        content: "";
+        position: absolute;
+        bottom: -10px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 10px;
+        height: 10px;
+        background: inherit;
+        border-radius: 50% 50% 40% 40%;
+    }
+
+    /* Balloon String */
+    .balloon::before {
+        content: "";
+        position: absolute;
+        bottom: -42px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 2.5px;
+        height: 38px;
+        background: rgba(0, 0, 0, 0.12);
+        border-radius: 2px;
+    }
+
+    @keyframes floatUp {
+        0% { transform: translateY(110vh) rotate(0deg); }
+        100% { transform: translateY(-130vh) rotate(8deg); }
+    }
+
+    /* Message popup */
+    .message-box {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        background: #ffe4f0;
+        padding: 24px;
+        border-radius: 18px;
+        text-align: center;
+        display: none;
+        width: 80%;
+        max-width: 330px;
+        box-shadow: 0 0 20px rgba(255, 180, 210, 0.5);
+        font-size: 20px;
+        font-weight: 600;
+        color: #ff3f7f;
+        animation: fadeIn 0.4s ease;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translate(-50%, -40%); }
+        to { opacity: 1; transform: translate(-50%, -50%); }
+    }
+
+    /* Special Golden Balloon */
+    #specialBalloon {
+        display: none;
+        width: 120px;
+        height: 150px;
+        background: radial-gradient(circle at 30% 30%, #fff, #ffd700);
+        border-radius: 50%;
+        position: absolute;
+        left: 50%;
+        top: 110vh;
+        transform: translateX(-50%);
+        cursor: pointer;
+        animation: floatUpSpecial 9s linear forwards;
+    }
+
+    /* Special balloon tail */
+    #specialBalloon::after {
+        content: "";
+        position: absolute;
+        bottom: -14px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 16px;
+        height: 16px;
+        background: #ffd700;
+        border-radius: 50%;
+    }
+
+    #specialBalloon::before {
+        content: "";
+        position: absolute;
+        bottom: -60px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 3px;
+        height: 55px;
+        background: rgba(0, 0, 0, 0.15);
+        border-radius: 2px;
+    }
+
+    @keyframes floatUpSpecial {
+        0% { top: 110vh; }
+        100% { top: -150px; }
+    }
+
+    /* Final Message */
+    #finalMessage {
+        display: none;
+        color: #ff4d88;
+        font-size: 32px;
+        text-align: center;
+        margin-top: 30vh;
+        text-shadow: 0 0 10px rgba(255, 120, 150, 0.7);
+        animation: fadeIn 1s ease;
+        font-weight: 700;
+        padding: 20px;
+    }
+
+    /* MOBILE */
+    @media (max-width: 500px) {
+        .balloon {
+            width: 60px;
+            height: 78px;
+        }
+        h1 {
+            font-size: 24px;
+        }
+    }
+</style>
+</head>
+<body>
+
+<h1>🎈 Pop the Balloons My Love 🎀</h1>
+<h3>Wait for the BIG Balloon</h3>
+
+<div id="messageBox" class="message-box"></div>
+<div id="finalMessage">💖 Happy Birthday, My Love!  
+You mean everything to me 🎂✨</div>
+
+<div id="specialBalloon"></div>
+
+<script>
+/* Pastel colors */
+const pastelColors = [
+    "#ffd1dc", "#ffe4b5", "#b0e0e6", "#c1e1c1",
+    "#f7d9ff", "#ffdab9", "#e6e6fa", "#f9c5d5"
+];
+
+/* YOUR CUSTOM MESSAGES */
+const messages = [
+    "I love you darling ❤️",
+    "I love your eyebrows 😍",
+    "I love how well you treat me 💗",
+    "I'm addicted to your fragrance 💞",
+    "I love your perfect smile 😊",
+    "I miss our hugs 🤗",
+    "I love pulling your cheeks 😘",
+    "You have the sweetest voice 💖"
+];
+
+let popCount = 0;
+const popsRequired = 18;
+
+/* CONFETTI */
+function confettiBurst() {
+    for (let i = 0; i < 30; i++) {
+        let c = document.createElement("div");
+        c.style.position = "fixed";
+        c.style.width = "10px";
+        c.style.height = "10px";
+        c.style.background = `hsl(${Math.random()*360}, 100%, 75%)`;
+        c.style.left = Math.random() * window.innerWidth + "px";
+        c.style.top = "-10px";
+        c.style.opacity = 1;
+        c.style.transition = "top 1.7s linear, opacity 2s ease";
+        c.style.borderRadius = "3px";
+        document.body.appendChild(c);
+
+        setTimeout(() => {
+            c.style.top = "100vh";
+            c.style.opacity = 0;
+        }, 20);
+
+        setTimeout(() => c.remove(), 2300);
+    }
+}
+
+/* Create balloon */
+function createBalloon() {
+    const b = document.createElement("div");
+    b.classList.add("balloon");
+
+    b.style.left = Math.random() * (window.innerWidth - 100) + "px";
+    b.style.background = pastelColors[Math.floor(Math.random() * pastelColors.length)];
+
+    b.addEventListener("click", () => {
+        b.remove();
+        popCount++;
+        confettiBurst();
+
+        const box = document.getElementById("messageBox");
+        box.innerHTML = messages[Math.floor(Math.random() * messages.length)];
+        box.style.display = "block";
+        setTimeout(() => (box.style.display = "none"), 1500);
+
+        if (popCount === popsRequired) showSpecialBalloon();
+    });
+
+    document.body.appendChild(b);
+}
+
+/* Special golden balloon */
+function showSpecialBalloon() {
+    const sb = document.getElementById("specialBalloon");
+    sb.style.display = "block";
+
+    sb.addEventListener("click", () => {
+        sb.remove();
+        confettiBurst();
+        document.getElementById("finalMessage").style.display = "block";
+    });
+}
+
+/* Infinite balloons every 1.2s */
+setInterval(createBalloon, 1200);
+</script>
+
+</body>
+</html>
